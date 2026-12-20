@@ -1,0 +1,66 @@
+schema_version: 1
+
+context:
+  version: "1.9.1"
+
+package:
+  name: gfal2-util
+  version: ${{ version }}
+
+source:
+  url: https://gitlab.cern.ch/dmc/gfal2-util/-/archive/v${{ version }}/gfal2-util-v${{ version }}.tar.gz
+  sha256: 87a102b5bfd82312d0c9e6bd0926dc548e251ac34fa452fc596ab050812f6e21
+
+build:
+  number: 0
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - python-gfal2
+
+tests:
+  - python:
+      imports:
+        - gfal2_util
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+  - script:
+      - gfal-cat --help
+      - gfal-chmod --help
+      - gfal-copy --help
+      - gfal-legacy-bringonline --help
+      - gfal-legacy-register --help
+      - gfal-legacy-replicas --help
+      - gfal-legacy-unregister --help
+      - gfal-ls --help
+      - gfal-mkdir --help
+      - gfal-rename --help
+      - gfal-rm --help
+      - gfal-save --help
+      - gfal-stat --help
+      - gfal-sum --help
+      - gfal-xattr --help
+
+about:
+  license: GPL-3.0-only
+  license_file: LICENSE
+  summary: GFAL2 utility tools
+  description: |
+    GFAL 2 utils are a group of command line tools for file manipulations
+    with any protocol managed by gfal2
+  homepage: https://dmc-docs.web.cern.ch/dmc-docs/gfal2-util.html
+  repository: https://gitlab.cern.ch/dmc/gfal2-util
+  documentation: https://gitlab.cern.ch/dmc/gfal2-util#list-of-commands
+
+extra:
+  recipe-maintainers:
+    - chrisburr
